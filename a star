@@ -1,0 +1,31 @@
+from queue import PriorityQueue
+
+def a_star(graph, h, start, goal):
+    pq = PriorityQueue()
+    pq.put((h[start], start, [start], 0)) 
+    
+    visited = set()
+    while not pq.empty():
+        f, node, path, g = pq.get()
+        if node == goal:
+            return path
+        if node in visited:
+            continue
+        visited.add(node)
+        for neigh, cost in graph[node]:
+            if neigh not in visited:
+                g_new = g + cost
+                pq.put((g_new + h[neigh], neigh, path + [neigh], g_new))
+
+graph = {
+    'A': [('B', 1), ('C', 3)],
+    'B': [('D', 1), ('E', 4)],
+    'C': [('F', 2)],
+    'D': [],
+    'E': [('F', 1)],
+    'F': []
+}
+
+h = {'A':6,'B':4,'C':2,'D':4,'E':2,'F':0}
+
+print("Shortest Path:", a_star(graph, h, 'A', 'F'))
